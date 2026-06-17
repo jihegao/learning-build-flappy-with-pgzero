@@ -1,0 +1,72 @@
+WIDTH = 480
+HEIGHT = 640
+TITLE = "PGZ Flappy"
+
+FPS = 60
+GROUND_HEIGHT = 100
+GROUND_Y = HEIGHT - GROUND_HEIGHT
+
+START = "START"
+PLAYING = "PLAYING"
+GAME_OVER = "GAME_OVER"
+
+# Bird physics
+BIRD_X = 140
+BIRD_START_Y = int(HEIGHT * 0.45)
+BIRD_COLLISION_W = 34
+BIRD_COLLISION_H = 24
+GRAVITY = 1600.0
+FLAP_VELOCITY = -360.0
+MAX_FALL_SPEED = 520.0
+MAX_RISE_SPEED = -420.0
+
+# Pipe system
+PIPE_WIDTH = 72
+PIPE_SPEED_BASE = 150.0
+PIPE_SPEED_MAX = 190.0
+PIPE_INTERVAL_BASE = 1.35
+GAP_SIZE_BASE = 170
+GAP_SIZE_MIN = 145
+GAP_CENTER_MIN = 180
+GAP_CENTER_MAX = 440
+MAX_PIPE_PAIRS = 4
+OFFSCREEN_RECYCLE_PADDING = 80
+MAX_GAP_CENTER_DELTA = 120
+
+# Difficulty tiers
+TIER_2_SCORE = 10
+TIER_3_SCORE = 20
+
+# Colors
+SKY_TOP = (118, 198, 255)
+SKY_BOTTOM = (209, 237, 255)
+MOUNTAIN = (166, 208, 168)
+GROUND_COLOR = (225, 196, 124)
+GROUND_SHADE = (192, 158, 92)
+PIPE_COLOR = (94, 184, 86)
+PIPE_EDGE = (66, 138, 61)
+BIRD_COLOR = (255, 226, 95)
+BIRD_WING = (246, 182, 82)
+TEXT_DARK = (52, 64, 78)
+WHITE = (255, 255, 255)
+
+state = START
+
+bird_x = BIRD_X
+bird_y = BIRD_START_Y
+bird_vy = 0.0
+bird_angle = 0.0
+bird_flapping = False
+flap_anim_timer = 0.0
+
+FLAP_ANIM_DURATION = 0.2
+
+score = 0
+best_score = 0
+
+pipes = []
+pipe_spawn_timer = 0.0
+play_elapsed = 0.0
+
+world_time = 0.0
+ground_scroll = 0.0
